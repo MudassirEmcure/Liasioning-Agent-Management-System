@@ -1,0 +1,21 @@
+# Gitleaks configuration
+# Docs: https://github.com/gitleaks/gitleaks#configuration
+
+title = "LACM Gitleaks Config"
+
+[allowlist]
+  description = "Allow example/placeholder values in .env.example and docs"
+  paths = [
+    ".env.example",
+    "docs/",
+    "README.md",
+    "CONTRIBUTING.md",
+  ]
+  regexes = [
+    # Placeholder patterns that are not real secrets
+    '''your[_-].*[_-]here''',
+    '''change[_-]me''',
+    '''example''',
+    '''localhost''',
+    '''dummy''',
+  ]

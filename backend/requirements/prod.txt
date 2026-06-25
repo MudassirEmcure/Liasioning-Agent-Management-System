@@ -1,0 +1,14 @@
+# =============================================================================
+# Production dependencies
+# Extends base with production-only packages (monitoring, APM, etc.)
+# Install with: pip install -r requirements/prod.txt
+# =============================================================================
+
+-r base.txt
+
+# Production WSGI/ASGI server tuning
+uvicorn[standard]==0.30.6
+gunicorn==23.0.0
+
+# Sentry error tracking (optional — set SENTRY_DSN env var to enable)
+sentry-sdk[fastapi]==2.16.0
